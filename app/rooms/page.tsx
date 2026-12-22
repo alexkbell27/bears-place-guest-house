@@ -163,13 +163,6 @@ export default function RoomsPage() {
           </div>
         </div>
 
-        {/* Winter Special banner */}
-        <div className="mt-4 rounded-xl bg-amber-50 px-6 py-3 text-center ring-1 ring-amber-200">
-          <p className="text-sm font-semibold text-amber-800">
-            Winter Special — 20% off daily rates for all stays through December 19th, 2026
-          </p>
-        </div>
-
         <div className="mt-4">
           <BookingBar buttonLabel="Book Direct and Save" location="rooms-bar" />
         </div>
@@ -196,12 +189,6 @@ export default function RoomsPage() {
             <p className="text-sm italic">
               (Stays must be consecutive nights in the same studio, so early booking is
               recommended.)
-            </p>
-          </div>
-
-          <div className="mt-6 text-center">
-            <p className="font-semibold text-foreground">
-              Winter Special! 20% off daily rates for all stays through December 19th, 2026
             </p>
           </div>
 
