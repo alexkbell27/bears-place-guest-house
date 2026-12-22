@@ -1,23 +1,18 @@
 [
   {
     "event": "book_click",
-    "description": "User clicks any 'Book' or 'Check Availability' CTA link that opens the eviivo booking engine. Includes a location property indicating where on the page the click occurred (e.g. hero, header-desktop, header-mobile, room-card-orchid-suite).",
+    "description": "User clicks any 'Book' or 'Check Availability' CTA link that opens the eviivo booking engine. Includes a location property indicating where on the page the click occurred (e.g. hero, header-desktop, header-mobile (inside the menu), header-mobile-bar (always-visible mobile header button), room-card-orchid-suite).",
     "file": "components/book-button.tsx"
   },
   {
     "event": "booking_bar_submitted",
-    "description": "User fills in the booking bar (check-in, check-out, guests) and submits it to open the booking engine. Includes check_in, check_out, guests, and location properties.",
+    "description": "User fills in a booking bar (check-in, check-out, guests) and submits it to open the booking engine. Includes check_in, check_out, guests, and location properties. location is rooms-bar (desktop bar on the Rooms page) or mobile-sticky (mobile sticky bar, on every page).",
     "file": "components/booking-bar.tsx"
   },
   {
     "event": "mobile_booking_bar_opened",
-    "description": "User taps the sticky 'Check Availability' button on mobile to expand the booking date/guest form.",
+    "description": "User taps the sticky 'Book Direct and Save' button at the bottom of the screen on mobile (shown on every page) to expand the booking date/guest form. Includes location=mobile-sticky.",
     "file": "components/booking-bar.tsx"
-  },
-  {
-    "event": "room_reservation_clicked",
-    "description": "User clicks the 'Make a Reservation' button on an individual room card on the Rooms page. Includes room_name property.",
-    "file": "components/rooms/room-card.tsx"
   },
   {
     "event": "room_learn_more_clicked",

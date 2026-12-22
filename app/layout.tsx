@@ -4,6 +4,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import { MobileBookingBar } from '@/components/booking-bar'
 import { PostHogProvider } from '@/components/posthog-provider'
 import { SITE_URL } from '@/lib/site'
 
@@ -136,10 +137,13 @@ export default function RootLayout({
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
           />
           <Header />
-          <main id="main-content" aria-label="Main content" className="pb-16 md:pb-0">
+          <main id="main-content" aria-label="Main content">
             {children}
           </main>
           <Footer />
+          {/* Mobile: sticky booking bar on every page, plus a spacer so it never covers the footer */}
+          <MobileBookingBar />
+          <div className="h-[calc(4.5rem+env(safe-area-inset-bottom))] bg-primary md:hidden" aria-hidden="true" />
           <Analytics />
           <SpeedInsights />
         </PostHogProvider>

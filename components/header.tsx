@@ -25,8 +25,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-        <Link href="/" className="font-serif text-xl font-bold text-primary md:text-2xl">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4">
+        <Link href="/" className="text-balance font-serif text-lg font-bold leading-tight text-primary sm:text-xl md:text-2xl">
           {"Bears' Place Guest House"}
         </Link>
 
@@ -60,19 +60,27 @@ export function Header() {
           </BookButton>
         </nav>
 
-        {/* Mobile hamburger */}
-        <button
-          className="md:hidden"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? (
-            <X className="h-6 w-6 text-foreground" />
-          ) : (
-            <Menu className="h-6 w-6 text-foreground" />
-          )}
-        </button>
+        {/* Mobile: always-visible Book button + hamburger */}
+        <div className="flex shrink-0 items-center gap-2.5 md:hidden">
+          <BookButton
+            href={BOOKING_URL}
+            location="header-mobile-bar"
+            className="whitespace-nowrap rounded-full bg-primary px-3.5 py-1.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            {isGerman ? "Buchen" : "Book"}
+          </BookButton>
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? (
+              <X className="h-6 w-6 text-foreground" />
+            ) : (
+              <Menu className="h-6 w-6 text-foreground" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile nav */}

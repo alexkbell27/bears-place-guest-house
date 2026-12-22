@@ -13,6 +13,23 @@ const nextConfig = {
     // filename, otherwise the old optimized version can be served until it expires.
     minimumCacheTTL: 31536000,
   },
+  // Permanent redirects from the old site's .html addresses, which still get
+  // visits from old Google results and links elsewhere.
+  async redirects() {
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/rooms.html", destination: "/rooms", permanent: true },
+      { source: "/rooms-and-rates.html", destination: "/rooms", permanent: true },
+      { source: "/location.html", destination: "/location", permanent: true },
+      { source: "/directions.html", destination: "/location", permanent: true },
+      { source: "/Directions.html", destination: "/location", permanent: true },
+      { source: "/guest-reviews.html", destination: "/guest-reviews", permanent: true },
+      { source: "/contact.html", destination: "/#contact", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: true },
+      // Any other old .html page goes to the home page instead of a dead end.
+      { source: "/:page([^/]+\\.html)", destination: "/", permanent: true },
+    ]
+  },
   async rewrites() {
     return [
       {

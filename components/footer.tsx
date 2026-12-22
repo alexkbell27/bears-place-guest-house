@@ -12,7 +12,7 @@ export function Footer() {
     : { href: "/de", label: "Deutsch" }
 
   return (
-    <footer className="border-t border-border bg-primary text-primary-foreground">
+    <footer id="contact" className="border-t border-border bg-primary text-primary-foreground">
       <div className="mx-auto max-w-5xl px-4 py-10">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
