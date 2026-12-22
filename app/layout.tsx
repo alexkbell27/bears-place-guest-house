@@ -8,7 +8,22 @@ import { MobileBookingBar } from '@/components/booking-bar'
 import { PostHogProvider } from '@/components/posthog-provider'
 import { SITE_URL } from '@/lib/site'
 
+import { Fraunces, Nunito_Sans } from 'next/font/google'
 import './globals.css'
+
+// Headings: a warm, soft serif. Body: a friendly, highly legible sans.
+const fraunces = Fraunces({
+  subsets: ['latin', 'latin-ext'],
+  style: ['normal', 'italic'],
+  axes: ['opsz', 'SOFT'],
+  variable: '--font-serif',
+  display: 'swap',
+})
+const nunitoSans = Nunito_Sans({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-sans',
+  display: 'swap',
+})
 
 const OG_IMAGE = '/images/home/grid/6exteriorofhouse.jpg'
 
@@ -129,7 +144,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${fraunces.variable} ${nunitoSans.variable}`}>
       <body className="font-sans antialiased">
         <PostHogProvider>
           <script

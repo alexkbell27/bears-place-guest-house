@@ -137,13 +137,13 @@ const rooms = [
 
 export default function RoomsPage() {
   return (
-    <div className="py-16">
+    <div className="pt-14 pb-20 md:pt-20 md:pb-28">
       <RoomsPageTracker />
       <div className="mx-auto max-w-5xl px-4">
-        <h1 className="text-center font-serif text-3xl font-bold text-foreground text-balance sm:text-4xl">
+        <h1 className="text-center font-serif text-4xl font-semibold text-foreground text-balance md:text-5xl">
           {"Rooms & Rates"}
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
+        <p className="mx-auto mt-5 max-w-2xl text-left text-base leading-relaxed text-muted-foreground sm:text-center md:text-lg">
           The spacious Orchid and Plumeria Suites are on the top floor and have an ocean
           view of the Kona Coast. The Garden View Studio and Ginger Room are on the first
           floor and have lovely garden views. All accommodations are non-smoking. We
@@ -152,11 +152,11 @@ export default function RoomsPage() {
         </p>
 
         {/* Discount banner */}
-        <div className="mt-12 rounded-xl bg-primary/10 px-6 py-5 text-center ring-1 ring-primary/20">
-          <p className="font-serif text-lg font-semibold text-primary">
+        <div className="mt-12 rounded-2xl bg-primary px-6 py-7 text-center text-primary-foreground shadow-lg shadow-primary/20">
+          <p className="font-serif text-2xl font-semibold italic">
             Stay longer, save more
           </p>
-          <div className="mt-3 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-foreground">
+          <div className="mt-4 flex flex-wrap justify-center gap-3 text-sm [&>span]:rounded-full [&>span]:bg-primary-foreground/15 [&>span]:px-4 [&>span]:py-1.5 [&>span]:ring-1 [&>span]:ring-primary-foreground/25">
             <span><strong>10% off</strong> weekly stays</span>
             <span><strong>15% off</strong> two-week stays</span>
             <span><strong>30% off</strong> monthly stays</span>
@@ -167,7 +167,7 @@ export default function RoomsPage() {
           <BookingBar buttonLabel="Book Direct and Save" location="rooms-bar" />
         </div>
 
-        <div className="mt-10 flex flex-col gap-10">
+        <div className="mt-12 flex flex-col gap-10 md:gap-12">
           {rooms.map((room) => (
             <div
               key={room.name}
@@ -180,11 +180,11 @@ export default function RoomsPage() {
         </div>
 
         {/* Discounts & Rate Info */}
-        <div className="mt-8 rounded-lg border border-border bg-card p-8 shadow-sm">
-          <h2 className="text-center font-serif text-2xl font-bold text-foreground">
+        <div className="mt-12 rounded-2xl bg-sand p-8 md:p-12">
+          <h2 className="text-center font-serif text-3xl font-semibold text-foreground md:text-4xl">
             Stay Longer and Save!
           </h2>
-          <div className="mt-4 flex flex-col items-center gap-2 text-center text-muted-foreground">
+          <div className="mt-4 flex flex-col items-center gap-2 text-center text-base text-muted-foreground md:text-lg">
             <p>10% weekly discount, 15% two week discount, 30% monthly</p>
             <p className="text-sm italic">
               (Stays must be consecutive nights in the same studio, so early booking is
@@ -192,7 +192,7 @@ export default function RoomsPage() {
             </p>
           </div>
 
-          <ul className="mt-6 flex flex-col gap-2 text-sm text-muted-foreground">
+          <ul className="mx-auto mt-8 flex max-w-2xl flex-col gap-3 rounded-xl bg-card p-6 text-sm leading-relaxed text-muted-foreground shadow-sm ring-1 ring-black/5">
             <li>
               * Minimum Stay varies by studio and season. All rates are subject to Hawaii
               GE tax of 4.71% and TA tax of 14.00%.
@@ -212,7 +212,7 @@ export default function RoomsPage() {
             <BookButton
               href={BOOKING_URL}
               location="rooms-page-bottom"
-              className="inline-block rounded-full bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              className="inline-block rounded-full bg-primary px-10 py-4 text-base font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary/90"
             >
               Check Availability
             </BookButton>

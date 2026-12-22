@@ -100,17 +100,17 @@ const jsonLd = {
 
 export default function GermanLandingPage() {
   return (
-    <div lang="de" className="py-16">
+    <div lang="de" className="pt-14 pb-20 md:pt-20 md:pb-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="mx-auto max-w-5xl px-4">
-        <h1 className="text-center font-serif text-3xl font-bold text-foreground text-balance sm:text-4xl">
+        <h1 className="text-center font-serif text-4xl font-semibold text-foreground text-balance md:text-5xl">
           Ferienstudios in Kailua-Kona, Hawaii – Ihre deutschsprachigen Gastgeberinnen auf
           Big Island
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
+        <p className="mx-auto mt-5 max-w-2xl text-left text-base leading-relaxed text-muted-foreground sm:text-center md:text-lg">
           Herzlich willkommen im Bears&apos; Place Guest House! Wir vermieten gemütliche
           Ferienstudios mit Meerblick oder Gartenblick in Kailua-Kona auf Big Island,
           Hawaii – und das Beste: Wir sprechen Deutsch. Anne und Nanette leben seit über
@@ -121,7 +121,7 @@ export default function GermanLandingPage() {
 
         {/* Exterior banner */}
         <FadeInSection>
-          <div className="relative mt-12 h-64 overflow-hidden rounded-lg">
+          <div className="relative mt-12 h-64 overflow-hidden rounded-2xl shadow-lg shadow-black/10 md:h-80">
             <Image
               src="/images/home/grid/6exteriorofhouse.jpg"
               alt="Außenansicht des Bears' Place Guest House in Kailua-Kona"
@@ -134,12 +134,12 @@ export default function GermanLandingPage() {
 
         {/* Location */}
         <FadeInSection>
-          <div className="mt-16 flex flex-col gap-8 md:flex-row md:items-center">
+          <div className="mt-20 flex flex-col gap-8 md:flex-row md:gap-12 md:items-center">
             <div className="md:w-1/2">
-              <h2 className="font-serif text-2xl font-bold text-foreground">
+              <h2 className="font-serif text-3xl font-semibold text-foreground">
                 Ruhige Lage mit Meerblick – 10 Minuten von Kailua-Kona
               </h2>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-[17px]">
                 Unser Gästehaus liegt am Hang, etwa 11 km nördlich von Kailua-Kona, auf
                 angenehmen 490 Metern Höhe – tagsüber warm, nachts angenehm kühl zum
                 Schlafen, ganz ohne Klimaanlage nötig. Die Strände der
@@ -153,7 +153,7 @@ export default function GermanLandingPage() {
                 (Veranda).
               </p>
             </div>
-            <div className="relative h-64 overflow-hidden rounded-lg md:w-1/2">
+            <div className="relative h-64 w-full overflow-hidden rounded-2xl shadow-lg shadow-black/10 md:h-80 md:w-1/2">
               <Image
                 src="/images/home/grid/1konasusnet.jpg"
                 alt="Sonnenuntergang über der Küste von Kona, Hawaii"
@@ -167,12 +167,12 @@ export default function GermanLandingPage() {
 
         {/* Studios & Suiten */}
         <FadeInSection>
-          <div className="mt-16 flex flex-col gap-8 md:flex-row-reverse md:items-center">
+          <div className="mt-20 flex flex-col gap-8 md:flex-row md:gap-12-reverse md:items-center">
             <div className="md:w-1/2">
-              <h2 className="font-serif text-2xl font-bold text-foreground">
+              <h2 className="font-serif text-3xl font-semibold text-foreground">
                 Unsere Studios und Suiten
               </h2>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-[17px]">
                 Alle Studios haben bequeme Queensize-Betten, ein eigenes Bad, TV und
                 kostenloses WLAN. Die meisten verfügen über eine Küchenzeile oder eine
                 voll ausgestattete Küche – ideal für einen längeren Hawaii-Urlaub.
@@ -185,9 +185,9 @@ export default function GermanLandingPage() {
                   <li key={room.slug}>
                     <Link
                       href={`/rooms#${room.slug}`}
-                      className="block rounded-lg border border-border bg-card p-4 shadow-sm transition-colors hover:border-primary/40"
+                      className="block rounded-xl bg-card p-4 shadow-sm ring-1 ring-black/5 transition-all hover:-translate-y-0.5 hover:shadow-md hover:ring-primary/30"
                     >
-                      <p className="font-serif text-lg font-semibold text-foreground">
+                      <p className="font-serif text-xl font-semibold text-foreground">
                         {room.name}
                       </p>
                       <p className="mt-1 text-sm text-muted-foreground">
@@ -198,7 +198,7 @@ export default function GermanLandingPage() {
                 ))}
               </ul>
             </div>
-            <div className="relative h-64 overflow-hidden rounded-lg md:w-1/2">
+            <div className="relative h-64 w-full overflow-hidden rounded-2xl shadow-lg shadow-black/10 md:h-80 md:w-1/2">
               <Image
                 src="/images/home/grid/3oceanviewfromorchid.jpg"
                 alt="Meerblick von der Orchid Suite"
@@ -212,7 +212,7 @@ export default function GermanLandingPage() {
 
         {/* Kostenlos für unsere Gäste */}
         <FadeInSection>
-          <div className="mt-16 overflow-hidden rounded-lg border border-border bg-card shadow-sm md:flex md:items-center">
+          <div className="mt-16 overflow-hidden rounded-2xl bg-sand md:flex md:items-center">
             <div className="relative h-48 w-full md:h-56 md:w-2/5">
               <Image
                 src="/images/about/lanai-ocean-view.jpg"
@@ -223,10 +223,10 @@ export default function GermanLandingPage() {
               />
             </div>
             <div className="p-6 md:w-3/5">
-              <h2 className="font-serif text-2xl font-bold text-foreground">
+              <h2 className="font-serif text-3xl font-semibold text-foreground">
                 Kostenlos für unsere Gäste
               </h2>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-[17px]">
                 Strandtücher, Strandstühle, Kühlboxen und Boogie-Boards leihen wir Ihnen
                 gerne kostenlos aus – so sparen Sie sich Gepäck und Ausleihgebühren.
               </p>
@@ -236,12 +236,12 @@ export default function GermanLandingPage() {
 
         {/* Tipps für Gäste aus D-A-CH */}
         <FadeInSection>
-          <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-center">
+          <div className="mt-20 flex flex-col gap-8 md:flex-row md:items-center md:gap-12">
             <div className="md:w-1/2">
-              <h2 className="font-serif text-2xl font-bold text-foreground">
+              <h2 className="font-serif text-3xl font-semibold text-foreground">
                 Tipps für Gäste aus Deutschland, Österreich und der Schweiz
               </h2>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-[17px]">
                 Anreise: Die meisten unserer europäischen Gäste fliegen über Los Angeles,
                 San Francisco oder Seattle nach Kona (Flughafen KOA). Ein Mietwagen ist
                 auf Big Island sehr zu empfehlen – die Insel ist so groß wie Korsika und
@@ -254,7 +254,7 @@ export default function GermanLandingPage() {
                 schreiben Sie uns einfach auf Deutsch!
               </p>
             </div>
-            <div className="relative h-64 overflow-hidden rounded-lg md:w-1/2">
+            <div className="relative h-64 w-full overflow-hidden rounded-2xl shadow-lg shadow-black/10 md:h-80 md:w-1/2">
               <Image
                 src="/images/home/grid/9papayasingarden.JPG"
                 alt="Tropischer Garten mit Papayas am Gästehaus"
@@ -268,32 +268,32 @@ export default function GermanLandingPage() {
 
         {/* Direkt buchen */}
         <FadeInSection>
-          <div className="mt-16 rounded-xl bg-primary/10 px-6 py-10 text-center ring-1 ring-primary/20">
-            <h2 className="font-serif text-2xl font-bold text-foreground">
+          <div className="mt-16 rounded-2xl bg-primary px-6 py-12 text-center text-primary-foreground shadow-lg shadow-primary/20">
+            <h2 className="font-serif text-3xl font-semibold text-primary-foreground md:text-4xl">
               Direkt buchen und sparen
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
+            <p className="mx-auto mt-3 max-w-xl text-base text-primary-foreground/85">
               Prüfen Sie die Verfügbarkeit und buchen Sie direkt – ohne Portalgebühren:
             </p>
             <div className="mt-6">
               <BookButton
                 href={BOOKING_URL}
                 location="de-page-booking"
-                className="inline-block rounded-full bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                className="inline-block rounded-full bg-primary-foreground px-8 py-4 text-base font-bold text-primary shadow-lg transition-all hover:-translate-y-0.5 hover:bg-white"
               >
                 Verfügbarkeit prüfen &amp; direkt buchen
               </BookButton>
             </div>
-            <p className="mt-6 text-sm text-muted-foreground">
+            <p className="mt-6 text-sm text-primary-foreground/80">
               Oder schreiben Sie uns auf Deutsch:{" "}
               <a
                 href="mailto:bearsplacekona@yahoo.com"
-                className="font-medium text-primary hover:underline"
+                className="font-bold text-primary-foreground underline-offset-2 hover:underline"
               >
                 bearsplacekona@yahoo.com
               </a>{" "}
               · Telefon:{" "}
-              <a href="tel:+18089901383" className="font-medium text-primary hover:underline">
+              <a href="tel:+18089901383" className="font-bold text-primary-foreground underline-offset-2 hover:underline">
                 +1 (808) 990-1383
               </a>
             </p>

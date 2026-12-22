@@ -293,47 +293,64 @@ const sidebarPhotos = [
   },
 ]
 
+// Spread the photos evenly through the reviews (one after every few reviews).
+const PHOTO_EVERY = Math.max(1, Math.floor(reviews.length / sidebarPhotos.length))
+
 export default function GuestReviewsPage() {
+  const items: ({ kind: "review"; i: number } | { kind: "photo"; i: number })[] = []
+  let nextPhoto = 0
+  reviews.forEach((_, i) => {
+    items.push({ kind: "review", i })
+    if (i % PHOTO_EVERY === 2 && nextPhoto < sidebarPhotos.length) {
+      items.push({ kind: "photo", i: nextPhoto++ })
+    }
+  })
+  // Never drop a photo: any left over go at the end.
+  while (nextPhoto < sidebarPhotos.length) items.push({ kind: "photo", i: nextPhoto++ })
+
   return (
-    <div className="py-16">
+    <div className="bg-sand pt-14 pb-20 md:pt-20 md:pb-28">
       <div className="mx-auto max-w-6xl px-4">
-        <h1 className="text-center font-serif text-4xl font-bold text-foreground text-balance">
+        <h1 className="text-center font-serif text-4xl font-semibold text-foreground text-balance md:text-5xl">
           Guest Reviews
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-center text-muted-foreground">
+        <p className="mx-auto mt-4 max-w-xl text-center text-base text-muted-foreground md:text-lg">
           What our guests have to say about their stay.
         </p>
 
-        <div className="mt-12 flex flex-col gap-10 lg:flex-row">
-          {/* Reviews Column */}
-          <div className="flex flex-col gap-6 lg:w-2/3">
-            {reviews.map((review, i) => (
-              <ReviewCard key={i} {...review} index={i} />
-            ))}
-          </div>
-
-          {/* Photo Sidebar */}
-          <aside className="lg:w-1/3">
-            <div className="flex flex-col gap-6">
-              {sidebarPhotos.map((photo, i) => (
-                <div key={i} className="overflow-hidden rounded-lg bg-card shadow-sm">
-                  <div className="relative h-48 w-full overflow-hidden">
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(min-width: 1024px) 360px, 100vw"
-                      className="object-cover"
-                      style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
-                    />
-                  </div>
-                  <p className="p-3 text-center text-sm italic leading-relaxed text-muted-foreground">
-                    {photo.caption}
-                  </p>
+        {/* Masonry columns: reviews with photos placed among them */}
+        <div className="mt-12 columns-1 gap-6 md:columns-2 lg:columns-3">
+          {items.map((item) => {
+            if (item.kind === "review") {
+              const review = reviews[item.i]
+              return (
+                <div key={`r${item.i}`} className="mb-6 break-inside-avoid">
+                  <ReviewCard {...review} index={item.i} />
                 </div>
-              ))}
-            </div>
-          </aside>
+              )
+            }
+            const photo = sidebarPhotos[item.i]
+            return (
+              <figure
+                key={`p${item.i}`}
+                className="mb-6 break-inside-avoid overflow-hidden rounded-2xl bg-card shadow-sm ring-1 ring-black/5"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover"
+                    style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
+                  />
+                </div>
+                <figcaption className="px-4 py-3 text-center font-serif text-sm italic leading-relaxed text-muted-foreground">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            )
+          })}
         </div>
       </div>
     </div>

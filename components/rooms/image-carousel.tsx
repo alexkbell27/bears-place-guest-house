@@ -96,12 +96,12 @@ export function ImageCarousel({ images, sizes = DEFAULT_SIZES, roomName }: Image
                 alt={img.alt}
                 fill
                 sizes={sizes}
-                className={`object-cover ${i === current ? "opacity-100" : "opacity-0"}`}
+                className={`object-cover transition-opacity duration-500 ${i === current ? "opacity-100" : "opacity-0"}`}
               />
             ) : null
           )}
 
-          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15" />
+          <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/15" />
           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100">
             <div className="rounded-full bg-white/80 p-2.5 shadow-md backdrop-blur-sm">
               <ZoomIn className="h-5 w-5 text-gray-800" />
@@ -132,7 +132,7 @@ export function ImageCarousel({ images, sizes = DEFAULT_SIZES, roomName }: Image
               aria-label={`Go to image ${i + 1}`}
               className="flex h-8 w-8 items-center justify-center"
             >
-              <span className={`block h-2 w-2 rounded-full ${i === current ? "bg-card" : "bg-card/50"}`} />
+              <span className={`block h-2 rounded-full shadow transition-all ${i === current ? "w-5 bg-card" : "w-2 bg-card/60"}`} />
             </button>
           ))}
         </div>

@@ -18,9 +18,9 @@ interface RoomCardProps {
 export function RoomCard({ name, image, images, description, amenities, quote }: RoomCardProps) {
   return (
     <FadeInSection>
-      <article className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+      <article className="overflow-hidden rounded-2xl bg-card shadow-md shadow-black/5 ring-1 ring-black/5">
         <div className="flex flex-col md:flex-row">
-          <div className="md:w-2/5">
+          <div className="md:w-[45%]">
             {images ? (
               <ImageCarousel images={images} roomName={name} />
             ) : (
@@ -35,22 +35,24 @@ export function RoomCard({ name, image, images, description, amenities, quote }:
               </div>
             )}
           </div>
-          <div className="flex flex-col justify-between p-6 md:w-3/5">
+          <div className="flex flex-col justify-between p-6 md:w-[55%] md:p-8">
             <div>
-              <h2 className="font-serif text-2xl font-bold text-foreground">
+              <h2 className="font-serif text-3xl font-semibold text-foreground">
                 {name}
               </h2>
-              <p className="mt-3 leading-relaxed text-muted-foreground">
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                 {description}
               </p>
 
-              <ul className="mt-4 grid grid-cols-2 gap-2">
+              <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5">
                 {amenities.map((amenity) => (
                   <li
                     key={amenity}
-                    className="flex items-center gap-2 text-sm text-foreground"
+                    className="flex items-center gap-2 text-sm font-semibold text-foreground/80"
                   >
-                    <Check className="h-4 w-4 flex-shrink-0 text-primary" />
+                    <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+                      <Check className="h-3 w-3 text-primary" strokeWidth={3} />
+                    </span>
                     {amenity}
                   </li>
                 ))}
@@ -58,11 +60,11 @@ export function RoomCard({ name, image, images, description, amenities, quote }:
             </div>
 
             {quote && (
-              <blockquote className="mt-5 border-l-2 border-primary/30 pl-4">
-                <p className="text-sm italic leading-relaxed text-muted-foreground">
+              <blockquote className="mt-6 rounded-xl bg-sand px-5 py-4">
+                <p className="font-serif text-[15px] italic leading-relaxed text-foreground/80">
                   &ldquo;{quote.text}&rdquo;
                 </p>
-                <footer className="mt-1 text-xs text-muted-foreground/70">
+                <footer className="mt-2 text-xs font-bold text-primary">
                   — {quote.attribution}
                 </footer>
               </blockquote>
@@ -72,7 +74,7 @@ export function RoomCard({ name, image, images, description, amenities, quote }:
               <BookButton
                 href={BOOKING_URL}
                 location={`room-card-${name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")}`}
-                className="inline-block rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                className="inline-block rounded-full bg-primary px-7 py-3 text-sm font-bold text-primary-foreground shadow-md shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary/90"
               >
                 Make a Reservation
               </BookButton>

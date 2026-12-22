@@ -13,28 +13,44 @@ const gridImages = [
   { src: "/images/home/grid/9papayasingarden.JPG", alt: "Pick Papayas from the Lanai" },
 ]
 
+/**
+ * Magazine-style gallery: the first photo is featured (2×2 on desktop, full width on mobile),
+ * the rest fill a 2-column (mobile) / 3-column (desktop) grid. Captions sit on the photo.
+ */
 export function PhotoGrid() {
   return (
-    <section className="py-16">
+    <section className="bg-sand py-20 md:py-28">
       <div className="mx-auto max-w-5xl px-4">
         <FadeInSection>
-          <div className="mt-0 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
-            {gridImages.map((img, i) => (
-              <div key={i} className="overflow-hidden rounded-lg bg-card shadow-sm">
-                <div className="relative aspect-square overflow-hidden">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+            {gridImages.map((img, i) => {
+              const featured = i === 0
+              return (
+                <figure
+                  key={img.src}
+                  className={`group relative overflow-hidden rounded-xl shadow-sm ${
+                    featured
+                      ? "col-span-2 aspect-[3/2] md:row-span-2 md:aspect-auto"
+                      : "aspect-square"
+                  }`}
+                >
                   <Image
                     src={img.src}
                     alt={img.alt}
                     fill
-                    sizes="(min-width: 1024px) 330px, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
+                    sizes={
+                      featured
+                        ? "(min-width: 1024px) 660px, (min-width: 768px) 66vw, 100vw"
+                        : "(min-width: 1024px) 330px, (min-width: 768px) 33vw, 50vw"
+                    }
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                </div>
-                <p className="hidden px-3 py-2 text-center text-xs italic leading-snug text-muted-foreground sm:block">
-                  {img.alt}
-                </p>
-              </div>
-            ))}
+                  <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-black/70 via-black/30 to-transparent px-4 pb-3 pt-10 text-sm font-semibold leading-snug text-white sm:block">
+                    {img.alt}
+                  </figcaption>
+                </figure>
+              )
+            })}
           </div>
         </FadeInSection>
       </div>

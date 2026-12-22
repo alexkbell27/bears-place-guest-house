@@ -1,3 +1,4 @@
+import { Quote } from "lucide-react"
 import { FadeInSection } from "@/components/fade-in-section"
 
 const reviews = [
@@ -20,20 +21,21 @@ const reviews = [
 
 export function FeaturedReviews() {
   return (
-    <section className="pt-8 pb-16">
+    <section className="bg-sand pt-20 pb-10 md:pt-24">
       <div className="mx-auto max-w-5xl px-4">
         <FadeInSection>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
             {reviews.map((review) => (
-              <div
+              <figure
                 key={review.name}
-                className="flex flex-col gap-3 rounded-lg border border-border bg-card p-5 shadow-sm"
+                className="relative flex flex-col gap-4 rounded-2xl bg-card p-7 shadow-sm ring-1 ring-black/5"
               >
-                <p className="flex-1 text-sm italic leading-relaxed text-muted-foreground">
+                <Quote className="h-7 w-7 fill-primary/15 text-primary/40" aria-hidden="true" />
+                <blockquote className="flex-1 font-serif text-lg italic leading-relaxed text-foreground/85">
                   &ldquo;{review.quote}&rdquo;
-                </p>
-                <p className="text-sm font-medium text-foreground">— {review.name}</p>
-              </div>
+                </blockquote>
+                <figcaption className="text-sm font-bold text-primary">— {review.name}</figcaption>
+              </figure>
             ))}
           </div>
         </FadeInSection>
