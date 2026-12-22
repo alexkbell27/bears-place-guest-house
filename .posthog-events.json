@@ -1,0 +1,37 @@
+[
+  {
+    "event": "book_click",
+    "description": "User clicks any 'Book' or 'Check Availability' CTA link that opens the eviivo booking engine. Includes a location property indicating where on the page the click occurred (e.g. hero, header-desktop, header-mobile, room-card-orchid-suite).",
+    "file": "components/book-button.tsx"
+  },
+  {
+    "event": "booking_bar_submitted",
+    "description": "User fills in the booking bar (check-in, check-out, guests) and submits it to open the booking engine. Includes check_in, check_out, guests, and location properties.",
+    "file": "components/booking-bar.tsx"
+  },
+  {
+    "event": "mobile_booking_bar_opened",
+    "description": "User taps the sticky 'Check Availability' button on mobile to expand the booking date/guest form.",
+    "file": "components/booking-bar.tsx"
+  },
+  {
+    "event": "room_reservation_clicked",
+    "description": "User clicks the 'Make a Reservation' button on an individual room card on the Rooms page. Includes room_name property.",
+    "file": "components/rooms/room-card.tsx"
+  },
+  {
+    "event": "room_learn_more_clicked",
+    "description": "User clicks 'Learn More' on a room card in the home page Accommodations Preview section. Includes room_name property. This is a mid-funnel engagement signal.",
+    "file": "components/home/accommodations-preview.tsx"
+  },
+  {
+    "event": "rooms_page_viewed",
+    "description": "User visits the Rooms & Rates page. Tracked as a special pageview because it is the top of the booking conversion funnel.",
+    "file": "app/rooms/page.tsx"
+  },
+  {
+    "event": "photo_carousel_navigated",
+    "description": "User clicks previous or next on a room photo carousel. Indicates engagement with room imagery. Includes room_name and direction properties.",
+    "file": "components/rooms/image-carousel.tsx"
+  }
+]
